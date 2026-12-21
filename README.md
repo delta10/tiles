@@ -78,6 +78,24 @@ Or, with a workspace-local `uv` cache:
 UV_CACHE_DIR=.uv-cache uv run ruff check .
 ```
 
+## Tests
+
+Run the end-to-end tests with:
+
+```bash
+uv sync --locked
+uv run --locked pytest tests/test_e2e.py
+```
+
+The tests start a real Uvicorn server on an ephemeral localhost port and generate a
+temporary COG and configuration. They do not use your local config or external
+raster services. Coverage includes discovery and map pages, the RD New grid,
+raster metadata, TileJSON and XYZ tiles, pixel colors and nodata transparency,
+WMTS capabilities and tiles, and invalid layer/grid requests.
+
+The suite runs on macOS and Linux and also runs on pushes and pull requests to
+`main` through GitHub Actions.
+
 ## Useful Endpoints
 
 - Web UI: `http://127.0.0.1:8000/tiles`
